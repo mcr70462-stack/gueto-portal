@@ -1,0 +1,25 @@
+{
+  "name": "gueto-portal",
+  "version": "1.0.0",
+  "description": "Portal de notícias agregador dos principais portais independentes brasileiros",
+  "main": "script.js",
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve .",
+    "build": "echo 'Build completo - Site estático'",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "keywords": [
+    "notícias",
+    "portal",
+    "brasil",
+    "agregador"
+  ],
+  "author": "Gueto Portal",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

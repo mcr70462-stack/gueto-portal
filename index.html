@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gueto - Portal de Notícias Independente</title>
+    <meta name="description" content="Agregador de notícias dos portais ICL Notícias, Farol Brasil, Brasil 247 e Metrópolis">
+    <meta name="keywords" content="notícias, portal, brasil, icl, farol, brasil247, metrópolis">
+    <meta name="author" content="Gueto Portal">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Gueto - Portal de Notícias">
+    <meta property="og:description" content="Agregador de notícias dos principais portais independentes">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://gueto-portal.vercel.app/og-image.jpg">
+    
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Roboto+Slab:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📰</text></svg>">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Cabeçalho -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h1>GUETO</h1>
+                            <p>Portal de notícias independente</p>
+                        </div>
+                    </div>
+                    
+                    <div class="header-info">
+                        <div class="datetime">
+                            <div class="date" id="current-date">Carregando...</div>
+                            <div class="time" id="current-time">00:00:00</div>
+                        </div>
+                        <div class="status-indicator" id="status-indicator">
+                            <div class="status-dot"></div>
+                            <span class="status-text">ATIVO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content">
+            <div class="container">
+                <div class="layout-grid">
+                    <!-- Sidebar -->
+                    <aside class="sidebar">
+                        <div class="sidebar-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-filter"></i>
+                                <span>Filtrar por Portal</span>
+                            </h3>
+                            <div class="filters">
+                                <button class="filter-btn active" data-portal="all">
+                                    <div class="filter-icon all">
+                                        <i class="fas fa-globe"></i>
+                                    </div>
+                                    <span>Todos os Portais</span>
+                                </button>
+                                <button class="filter-btn" data-portal="icl">
+                                    <div class="filter-icon icl">
+                                        <i class="fas fa-newspaper"></i>
+                                    </div>
+                                    <span>ICL Notícias</span>
+                                </button>
+                                <button class="filter-btn" data-portal="farol">
+                                    <div class="filter-icon farol">
+                                        <i class="fas fa-lightbulb"></i>
+                                    </div>
+                                    <span>Farol Brasil</span>
+                                </button>
+                                <button class="filter-btn" data-portal="brasil247">
+                                    <div class="filter-icon brasil247">
+                                        <i class="fas fa-flag"></i>
+                                    </div>
+                                    <span>Brasil 247</span>
+                                </button>
+                                <button class="filter-btn" data-portal="metropolis">
+                                    <div class="filter-icon metropolis">
+                                        <i class="fas fa-city"></i>
+                                    </div>
+                                    <span>Metrópolis</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-sync-alt"></i>
+                                <span>Controles</span>
+                            </h3>
+                            <div class="controls">
+                                <button class="control-btn" id="btn-update-now">
+                                    <i class="fas fa-redo"></i>
+                                    <span>Atualizar Agora</span>
+                                </button>
+                                <button class="control-btn" id="btn-toggle-auto">
+                                    <i class="fas fa-power-off"></i>
+                                    <span>Desativar Auto</span>
+                                </button>
+                                <button class="control-btn" id="btn-change-interval">
+                                    <i class="fas fa-clock"></i>
+                                    <span>5 minutos</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Estatísticas</span>
+                            </h3>
+                            <div class="stats">
+                                <div class="stat-item">
+                                    <div class="stat-value" id="stat-news">0</div>
+                                    <div class="stat-label">Notícias</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="stat-last-update">--:--</div>
+                                    <div class="stat-label">Última</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="stat-next-update">05:00</div>
+                                    <div class="stat-label">Próxima</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">4</div>
+                                    <div class="stat-label">Portais</div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Área de Notícias -->
+                    <section class="news-area">
+                        <div class="news-header">
+                            <h2>Últimas Notícias</h2>
+                            <div class="news-count" id="news-count">Carregando...</div>
+                        </div>
+
+                        <div class="news-grid" id="news-grid">
+                            <div class="loading-state">
+                                <div class="spinner"></div>
+                                <p>Carregando notícias...</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <!-- Rodapé -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-brand">
+                        <h3>GUETO</h3>
+                        <p>Portal de notícias independente</p>
+                    </div>
+                    <div class="footer-disclaimer">
+                        <p><strong>Aviso:</strong> Este portal é um agregador de notícias. Todo o conteúdo é de responsabilidade dos portais originais. Acesse os links para ler as matérias completas.</p>
+                    </div>
+                    <div class="footer-info">
+                        <p>Atualizado automaticamente</p>
+                        <p>© 2024 Gueto Portal</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notificação -->
+    <div class="notification" id="notification">
+        <div class="notification-content">
+            <div class="notification-header">
+                <i class="fas fa-info-circle"></i>
+                <h4 id="notification-title">Notificação</h4>
+                <button class="notification-close" id="notification-close">&times;</button>
+            </div>
+            <p id="notification-message">Mensagem de notificação</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
